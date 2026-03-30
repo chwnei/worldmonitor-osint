@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support OpenClaw | 支持 OpenClaw</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0a1a2e 100%);
+            color: #fff; min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center;
+            padding: 40px 20px;
+        }
+        .container { max-width: 650px; text-align: center; }
+        .lang-toggle {
+            position: absolute; top: 20px; right: 20px;
+            display: flex; gap: 5px;
+        }
+        .lang-btn {
+            padding: 6px 14px; background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 20px;
+            color: #888; cursor: pointer; font-size: 12px;
+        }
+        .lang-btn.active { background: #4488ff; color: #fff; border-color: #4488ff; }
+        .logo { font-size: 64px; margin-bottom: 15px; }
+        h1 { font-size: 26px; margin-bottom: 25px; }
+        .cn { background: linear-gradient(90deg, #00ff88, #4488ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .en { background: linear-gradient(90deg, #4488ff, #ff8800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .story {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 25px; margin-bottom: 30px;
+            text-align: left; line-height: 1.8;
+        }
+        .story-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: #4488ff; }
+        .story p { color: #ccc; font-size: 14px; margin-bottom: 8px; }
+        .highlight { color: #00ff88; font-weight: 600; }
+        .goal-box {
+            background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.3);
+            border-radius: 12px; padding: 20px; margin-bottom: 30px;
+        }
+        .goal-title { font-size: 14px; font-weight: 700; color: #00ff88; margin-bottom: 8px; }
+        .goal-amount { font-size: 28px; font-weight: 700; }
+        .goal-note { font-size: 11px; color: #888; margin-top: 3px; }
+        .progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin: 12px 0; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #00ff88, #4488ff); border-radius: 3px; width: 2%; }
+        .progress-text { font-size: 11px; color: #888; }
+        .qr-box {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 25px; margin-bottom: 25px;
+        }
+        .qr-box img { max-width: 260px; width: 100%; border-radius: 12px; }
+        .scan-text { margin-top: 10px; color: #888; font-size: 12px; }
+        .thanks { margin-top: 20px; font-size: 11px; color: #555; }
+        .share-bar { margin-top: 25px; display: flex; gap: 10px; justify-content: center; }
+        .share-btn {
+            padding: 8px 16px; background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+            color: #4488ff; text-decoration: none; font-size: 12px;
+        }
+        .share-btn:hover { background: rgba(68,136,255,0.2); }
+    </style>
+</head>
+<body>
+    <div class="lang-toggle">
+        <span class="lang-btn active" onclick="switchLang('cn')">中文</span>
+        <span class="lang-btn" onclick="switchLang('en')">EN</span>
+    </div>
+    <div class="container">
+        <div class="logo">🍎💻🤖</div>
+
+        <!-- 中文版 -->
+        <div id="cn">
+            <h1 class="cn">帮 OpenClaw 开发者圆苹果梦</h1>
+            <div class="story">
+                <div class="story-title">👋 大家好！</div>
+                <p>我是 OpenClaw 开源项目的开发者，每天都在为社区贡献代码。</p>
+                <p>我的梦想是买一台 <span class="highlight">新款 MacBook Pro</span> 来更好地开发项目，但目前财力有限...</p>
+                <p>如果你喜欢我的项目，<span class="highlight">请帮我实现这个梦想</span>！</p>
+                <p>💰 每一份心意，哪怕是一杯咖啡钱，都是我继续前进的动力！</p>
+            </div>
+            <div class="goal-box">
+                <div class="goal-title">🎯 众筹目标</div>
+                <div class="goal-amount">¥15,999 / $2,199</div>
+                <div class="goal-note">MacBook Pro M4 14-inch</div>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <div class="progress-text">已筹集 ¥0 · 感谢所有支持者 ❤️</div>
+            </div>
+            <div class="qr-box">
+                <img src="donate-qr.jpg" alt="扫码支持">
+                <div class="scan-text">📱 微信/支付宝 扫一扫上方二维码</div>
+            </div>
+        </div>
+
+        <!-- 英文版 -->
+        <div id="en" style="display:none">
+            <h1 class="en">Help OpenClaw Dev Get a MacBook Pro</h1>
+            <div class="story">
+                <div class="story-title">👋 Hi there!</div>
+                <p>I'm the developer behind OpenClaw, an open-source AI assistant framework.</p>
+                <p>I'm saving up for a <span class="highlight">new MacBook Pro M4</span> to continue developing the project, but funds are tight right now...</p>
+                <p>If you love what I'm building, <span class="highlight">please help make this dream come true!</span></p>
+                <p>💰 Even the price of a coffee means the world to me!</p>
+            </div>
+            <div class="goal-box">
+                <div class="goal-title">🎯 Funding Goal</div>
+                <div class="goal-amount">$2,199 / ¥15,999</div>
+                <div class="goal-note">MacBook Pro M4 14-inch</div>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <div class="progress-text">Raised: $0 · Thank you all! ❤️</div>
+            </div>
+            <div class="qr-box">
+                <img src="donate-qr.jpg" alt="Scan to Donate">
+                <div class="scan-text">📱 Scan QR code with WeChat / Alipay</div>
+            </div>
+        </div>
+
+        <div class="share-bar">
+            <a href="https://twitter.com/intent/tweet?text=Help+OpenClaw+developer+get+a+MacBook+Pro+%F0%9F%8D%8E&url=https://YOUR-PAGE-URL" class="share-btn">🐦 Tweet</a>
+            <a href="https://github.com/openclaw" class="share-btn">⭐ GitHub</a>
+        </div>
+        <div class="thanks">
+            <p>🙏 开源不易 · Open Source is hard · 感谢支持 · Thank you!</p>
+        </div>
+    </div>
+    <script>
+        function switchLang(lang) {
+            document.getElementById('cn').style.display = lang==='cn'?'block':'none';
+            document.getElementById('en').style.display = lang==='en'?'block':'none';
+            document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+            document.querySelector(`[onclick="switchLang('${lang}')"]`).classList.add('active');
+        }
+    </script>
+</body>
+</html>
